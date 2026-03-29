@@ -1,0 +1,14 @@
+{
+  "name": "aegis",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "demo"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=packages/core",
+    "dev:dashboard": "npm run dev --workspace=apps/dashboard",
+    "demo": "npm run start --workspace=demo"
+  }
+}

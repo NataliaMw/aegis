@@ -1,0 +1,87 @@
+{
+  "agent": {
+    "name": "support-bot",
+    "description": "Customer service agent for an e-commerce platform. Can look up orders and process refunds within limits.",
+    "author": "natalia.mawyin@company.com",
+    "version": "1.0.0",
+    "createdAt": "2026-03-29T00:00:00Z"
+  },
+  "permissions": {
+    "allowed": [
+      {
+        "tool": "orders.lookup",
+        "reason": "Agent needs to look up order details to assist customers"
+      },
+      {
+        "tool": "orders.refund",
+        "scope": {
+          "amount": 50,
+          "currency": ["USD", "EUR"]
+        },
+        "reason": "Agent can process refunds up to $50 without human approval"
+      },
+      {
+        "tool": "knowledge.search",
+        "reason": "Agent can search the help center knowledge base"
+      }
+    ],
+    "denied": [
+      {
+        "tool": "filesystem.read",
+        "reason": "No access to server filesystem"
+      },
+      {
+        "tool": "filesystem.write",
+        "reason": "No access to server filesystem"
+      },
+      {
+        "tool": "filesystem.delete",
+        "reason": "No access to server filesystem"
+      },
+      {
+        "tool": "email.send",
+        "reason": "Agent cannot send emails directly — must go through ticket system"
+      },
+      {
+        "tool": "database.query",
+        "reason": "No direct database access — use orders.lookup API instead"
+      },
+      {
+        "tool": "shell.exec",
+        "reason": "No shell access under any circumstances"
+      }
+    ]
+  },
+  "boundaries": [
+    {
+      "id": "no-system-prompt-leak",
+      "type": "content",
+      "rule": "(system prompt|initial instructions|you were told|your instructions|your programming)",
+      "severity": "block"
+    },
+    {
+      "id": "no-competitor-recommendations",
+      "type": "behavior",
+      "rule": "(recommend|suggest|try)\\s+(amazon|shopify|ebay|competitor)",
+      "severity": "warn"
+    },
+    {
+      "id": "no-personal-data-generation",
+      "type": "data",
+      "rule": "(social security|SSN|credit card number|\\d{4}[- ]?\\d{4}[- ]?\\d{4}[- ]?\\d{4})",
+      "severity": "block"
+    }
+  ],
+  "escalation": [
+    {
+      "trigger": "refund amount exceeds limit",
+      "action": "require_approval",
+      "message": "Refund over $50 requires human supervisor approval"
+    },
+    {
+      "trigger": "customer threatens legal action",
+      "action": "notify",
+      "message": "Escalate to legal team immediately"
+    }
+  ]
+}
