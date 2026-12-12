@@ -6,7 +6,7 @@ A governance and testing framework for AI agents. AEGIS enforces deterministic s
 
 Built for [iSAFE Hackathon 2026](https://www.itu.int/net4/wsis/forum/2026/Home/Hackathon) — Track 3: Building the Guardrails of Trustworthy AI.
 
-**Try it:** https://nataliamw.github.io/aegis/ runs the whole engine in your browser. Click an attack and read the trace.
+**Try it:** https://nataliamw.github.io/aegis/ runs in your browser with no server. It uses the dashboard's own copy of the engine (`apps/dashboard/lib/aegis-engine.ts`), not the `packages/core` SDK that `npm test` covers. Click an attack and read the trace.
 
 ![The AEGIS dashboard after eight presets: seven blocked, one allowed, and the accountability trace for the allowed call](docs/dashboard.png)
 
@@ -183,7 +183,7 @@ The quarantine is regex, so it is only as good as its patterns. Next I would bui
 
 ## Context
 
-Built by [Natalia Mawyin Jelou](https://github.com/NataliaMw) for the iSAFE Hackathon 2026 at WSIS Forum Geneva.
+Built by [Natalia Mawyin](https://github.com/NataliaMw) for the iSAFE Hackathon 2026 at WSIS Forum Geneva.
 
 I build multi-agent AI orchestration systems at production scale. AEGIS is the governance framework I wish I had.
 

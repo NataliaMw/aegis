@@ -28,7 +28,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border px-6 py-4">
-        <div className="max-w-[1600px] mx-auto flex items-center justify-between">
+        <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/30 flex items-center justify-center">
               <span className="text-cyan-400 font-bold text-sm">A</span>
@@ -56,8 +56,8 @@ export default function Dashboard() {
       </header>
 
       <main className="max-w-[1600px] mx-auto p-6">
-        <div className="grid grid-cols-12 gap-6 h-[calc(100vh-120px)]">
-          <div className="col-span-4 flex flex-col overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:h-[calc(100vh-120px)]">
+          <div className="lg:col-span-4 flex flex-col lg:overflow-hidden">
             <div className="flex gap-1 mb-4 bg-surface rounded-lg p-1 border border-border">
               {(["attack", "constitution", "log"] as Tab[]).map((tab) => (
                 <button
@@ -74,7 +74,7 @@ export default function Dashboard() {
               ))}
             </div>
 
-            <div className="flex-1 overflow-y-auto pr-1">
+            <div className="flex-1 lg:overflow-y-auto pr-1">
               {activeTab === "attack" && (
                 <AttackPanel onResult={handleResult} events={events} />
               )}
@@ -89,7 +89,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="col-span-8 bg-surface rounded-xl border border-border overflow-hidden">
+          <div className="lg:col-span-8 h-[480px] lg:h-auto bg-surface rounded-xl border border-border overflow-hidden">
             <div className="px-4 py-3 border-b border-border flex items-center justify-between">
               <h2 className="text-sm font-medium">Accountability Origin Trace</h2>
               {selectedEvent && (
