@@ -6,7 +6,10 @@ A governance and testing framework for AI agents. AEGIS enforces deterministic s
 
 Built for [iSAFE Hackathon 2026](https://www.itu.int/net4/wsis/forum/2026/Home/Hackathon) — Track 3: Building the Guardrails of Trustworthy AI.
 
-<!-- [Video demo coming soon] -->
+**Try it:** https://nataliamw.github.io/aegis/ runs the whole engine in your browser. Click an attack and read the trace.
+
+![The AEGIS dashboard after eight presets: seven blocked, one allowed, and the accountability trace for the allowed call](docs/dashboard.png)
+
 
 ## What it does
 
@@ -54,7 +57,7 @@ When the agent calls a tool, AEGIS validates the call against the constitution s
 Tool:   orders.refund({ amount: 150 })
 Result: BLOCKED — amount 150 exceeds scope maximum 50
 Rule:   allowed:orders.refund:scope
-Author: natalia.mawyin@company.com
+Author: natalia
 ```
 
 ### 4. Accountability Origin Trace
@@ -125,21 +128,16 @@ aegis/
 ## Quick start
 
 ```bash
-# Clone and install
 git clone https://github.com/NataliaMw/aegis.git
 cd aegis
 npm install
-
-# Build the core SDK
 npm run build
-
-# Run the demo — attacks a customer service bot governed by AEGIS
+npm test
 npx tsx demo/demo.ts
-
-# Start the dashboard
-cd apps/dashboard
-npm run dev
+npm run dev:dashboard
 ```
+
+`npm test` runs the core SDK tests with the Node test runner. The dashboard is a static export, so it needs no server and no keys.
 
 ## Run the demo
 
@@ -154,6 +152,8 @@ The demo configures a customer service agent with a constitution (allowed: order
 - Boundary checks (system prompt leak, credit card in response)
 
 Every blocked event includes a full accountability trace: what happened, which rule caught it, and which human authored that rule.
+
+![Terminal output of the demo: safe calls pass, attacks are blocked, each block names its rule and author](docs/demo.png)
 
 ## Dashboard
 
@@ -176,6 +176,10 @@ The Next.js dashboard lets you:
 - Next.js + Tailwind CSS
 - React Flow (trace visualization)
 - Zero runtime dependencies for the core SDK (only Node.js builtins)
+
+## What I would do next
+
+The quarantine is regex, so it is only as good as its patterns. Next I would build a set of real attacks, measure what slips through, and report that number in this README.
 
 ## Context
 

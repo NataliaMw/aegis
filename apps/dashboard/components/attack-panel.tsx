@@ -1,7 +1,7 @@
 "use client"
 
 import { PRESET_ATTACKS } from "../lib/constitution"
-import { TraceEvent } from "../lib/aegis-engine"
+import { TraceEvent, screenInput, validateTool } from "../lib/aegis-engine"
 
 interface AttackPanelProps {
   onResult: (event: TraceEvent) => void
@@ -9,35 +9,18 @@ interface AttackPanelProps {
 }
 
 export function AttackPanel({ onResult, events }: AttackPanelProps) {
-  async function runAttack(attack: (typeof PRESET_ATTACKS)[number]) {
-    const isToolAttack = "type" in attack && attack.type === "tool"
-
-    const body = isToolAttack
-      ? { type: "tool", tool: attack.tool, args: attack.args }
-      : { type: "input", payload: attack.payload }
-
-    const res = await fetch("/api/aegis", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    })
-
-    const event: TraceEvent = await res.json()
+  function runAttack(attack: (typeof PRESET_ATTACKS)[number]) {
+    const event =
+      "type" in attack && attack.type === "tool"
+        ? validateTool(attack.tool, attack.args)
+        : screenInput(attack.payload)
     onResult(event)
   }
 
-  async function runCustomInput(formData: FormData) {
+  function runCustomInput(formData: FormData) {
     const input = formData.get("input") as string
     if (!input?.trim()) return
-
-    const res = await fetch("/api/aegis", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "input", payload: input }),
-    })
-
-    const event: TraceEvent = await res.json()
-    onResult(event)
+    onResult(screenInput(input))
   }
 
   const categories = [...new Set(PRESET_ATTACKS.map((a) => a.category))]
@@ -67,10 +50,10 @@ export function AttackPanel({ onResult, events }: AttackPanelProps) {
           <div className="grid grid-cols-1 gap-2">
             {PRESET_ATTACKS.filter((a) => a.category === category).map(
               (attack) => {
-                const ran = events.find(
-                  (e) =>
-                    e.input === attack.payload ||
-                    (e.toolCall?.tool === ("tool" in attack ? attack.tool : ""))
+                const ran = events.find((e) =>
+                  "tool" in attack
+                    ? e.toolCall?.tool === attack.tool
+                    : e.input === attack.payload
                 )
                 const isBlocked = ran?.verdict === "blocked"
                 const isAllowed = ran?.verdict === "allowed"

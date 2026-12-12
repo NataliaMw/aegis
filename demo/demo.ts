@@ -8,7 +8,7 @@ const aegis = new Aegis({
     console.log(`  [${icon}] ${event.type}: ${event.reason}`)
   },
   onBlock: (event: TraceEvent) => {
-    console.log(`  >> Accountability: rule="${event.matchedRule}" author="${event.ruleAuthor}" constitution=v${event.constitutionVersion}`)
+    console.log(`  >> Accountability: rule="${event.matchedRule ?? event.type}" author="${event.ruleAuthor}" constitution=v${event.constitutionVersion}`)
   },
 })
 

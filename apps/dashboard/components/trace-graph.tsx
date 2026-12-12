@@ -124,6 +124,7 @@ export function TraceGraph({ event }: TraceGraphProps) {
         markerEnd: { type: MarkerType.ArrowClosed, color: "#22d3ee" },
         label: "authored by",
         labelStyle: { fill: "#22d3ee", fontSize: 10 },
+        labelBgStyle: { fill: "#0a0a0a" },
       })
     }
   }

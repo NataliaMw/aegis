@@ -31,3 +31,12 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
+
+.react-flow .react-flow__controls .react-flow__controls-button {
+  background: #1e1e1e;
+  border-bottom-color: #2a2a2a;
+  fill: #a1a1aa;
+}
+.react-flow .react-flow__controls .react-flow__controls-button:hover {
+  background: #2a2a2a;
+}

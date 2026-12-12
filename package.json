@@ -9,6 +9,8 @@
   "scripts": {
     "build": "npm run build --workspace=packages/core",
     "dev:dashboard": "npm run dev --workspace=apps/dashboard",
-    "demo": "npm run start --workspace=demo"
+    "demo": "npm run start --workspace=demo",
+    "test": "npm test --workspace=packages/core",
+    "build:dashboard": "npm run build --workspace=apps/dashboard"
   }
 }
